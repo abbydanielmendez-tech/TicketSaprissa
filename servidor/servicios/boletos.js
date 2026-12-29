@@ -1,7 +1,7 @@
 import { createHmac, timingSafeEqual } from 'node:crypto';
 import { transaccion } from '../base.js';
 import { ErrorHttp } from '../errores.js';
-import { describirLugar } from './catalogo.js';
+import { describirLugar } from '../../compartido/taquilla.js';
 /** Código del QR: "<id>.<firma>". La firma cubre id, lugar y orden: un boleto alterado no pasa. */
 export const firmar = ({ id, lugar, orden }, secreto) => `${id}.${createHmac('sha256', secreto).update(`${id}|${lugar}|${orden}`).digest('base64url').slice(0, 24)}`;
 const iguales = (a, b) => { const x = Buffer.from(a), y = Buffer.from(b); return x.length === y.length && timingSafeEqual(x, y); };

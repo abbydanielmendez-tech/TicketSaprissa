@@ -40,7 +40,7 @@ export default function App() {
   // ---- Reglas de paso ----
   useEffect(() => { if (paso === 'compra' && reserva === null) ir(elegido ? `partido/${elegido}` : '', true); if (paso === 'boletos' && !orden) ir('', true); if (paso === 'bloque' && !BLOQUE[ruta.bloque]) ir(`partido/${ruta.partido}`, true); }, [paso, reserva, orden, ruta.bloque]); // eslint-disable-line
   useEffect(() => { setAsiento(false); setSobre(null); setSobreZona(null); setAviso(null); if (paso === 'inicio') setZona(null); if (ruta.partido) setElegido(ruta.partido); }, [paso, bloqueId, ruta.partido]);
-  useEffect(() => { document.title = { inicio: 'Boletería del Estadio Ricardo Saprissa', estadio: 'Elegí tu localidad', bloque: 'Elegí tus entradas', compra: 'Terminá tu compra', boletos: 'Tus entradas' }[paso] + (paso !== 'inicio' && partido ? `, Saprissa vs ${partido.rival}` : ''); }, [paso, partido]);
+  useEffect(() => { document.title = { inicio: 'Boletería 3D del Estadio Ricardo Saprissa (demostración)', estadio: 'Elegí tu localidad', bloque: 'Elegí tus entradas', compra: 'Terminá tu compra', boletos: 'Tus entradas' }[paso] + (paso !== 'inicio' && partido ? `, Saprissa vs ${partido.rival}` : ''); }, [paso, partido]);
   const vencer = useCallback(() => { const r = reserva; setReserva(null); setVuelta((v) => v + 1); if (rutaRef.current.paso === 'compra' && r) ir(`partido/${r.partido}/${r.bloque}`, true); setTimeout(() => setAviso({ tipo: 'nota', texto: 'Se acabó el tiempo y las entradas volvieron a la venta. Podés apartarlas otra vez.' }), 60); }, [reserva]);
   useEffect(() => { if (!reserva) return undefined; const t = setTimeout(vencer, Math.max(0, Date.parse(reserva.vence) - Date.now())); return () => clearTimeout(t); }, [reserva, vencer]);
 

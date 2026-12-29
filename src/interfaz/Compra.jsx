@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { SIN_SERVIDOR } from '../datos/api.js';
 import { BLOQUE, LOCALIDADES } from '../../compartido/estadio.js';
 import { colones, entradas, fecha, lugarTexto, nombreBloque } from '../datos/formato.js';
 import { Boton, Panel, Tiempo } from './piezas.jsx';
@@ -16,7 +17,7 @@ export default function Compra({ reserva: r, partido, asiento, alMirar, alSoltar
         <div className="resumen-pie">{alMirar && <button type="button" className="enlace" onClick={() => alMirar(!asiento)}>{asiento ? 'Volver al bloque' : loc.numerada ? 'Ver desde mi asiento' : 'Ver la cancha desde aquí'}</button>}<button type="button" className="enlace" onClick={alSoltar}>Soltar entradas</button></div></div>
       <form onSubmit={enviar} noValidate>
         {campo('nombre', 'Nombre completo', { autoComplete: 'name', maxLength: 80 })}{campo('correo', 'Correo', { type: 'email', autoComplete: 'email', inputMode: 'email', maxLength: 120 })}
-        <fieldset className="pago"><legend>Pago de prueba</legend><p>No pedimos tarjeta y no se cobra nada. Elegí cómo responde el banco simulado.</p><div className="opciones">{[['aprobado', 'Aprueba'], ['rechazado', 'Rechaza']].map(([v, t]) => <label key={v}><input type="radio" name="resultado" value={v} checked={resultado === v} onChange={() => setResultado(v)} /><span>{t}</span></label>)}</div></fieldset>
+        <fieldset className="pago"><legend>Pago de prueba</legend><p>No pedimos tarjeta y no se cobra nada. Elegí cómo responde el banco simulado.{SIN_SERVIDOR && ' Tu nombre y tu correo se quedan en este navegador.'}</p><div className="opciones">{[['aprobado', 'Aprueba'], ['rechazado', 'Rechaza']].map(([v, t]) => <label key={v}><input type="radio" name="resultado" value={v} checked={resultado === v} onChange={() => setResultado(v)} /><span>{t}</span></label>)}</div></fieldset>
         {error && <p className="error" id="c-error" role="alert">{error.texto}</p>}
         <div className="total"><span>{r.cantidad} × {colones(r.precio)}</span><b>{colones(r.total)}</b></div>
         <Boton type="submit" cargando={espera}>Completar compra</Boton>

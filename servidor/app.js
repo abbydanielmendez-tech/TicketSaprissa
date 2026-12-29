@@ -14,7 +14,7 @@ export function crearApi({ db, config, reloj = () => new Date() }) {
   const sesion = (q, _r, s) => { const id = q.get('x-sesion') ?? ''; if (!SESION.test(id)) return s(new ErrorHttp(400, 'Falta identificar la sesión.')); q.sesion = id; s(); };
   api.use((_q, _r, s) => { limpiarVencidas(db, reloj()); s(); });
   api.get('/salud', (_q, r) => r.json({ ok: true }));
-  api.get('/partidos', (_q, r) => r.json({ partidos: listarPartidos(db) }));
+  api.get('/partidos', (_q, r) => r.json({ partidos: listarPartidos(db, reloj()) }));
   api.get('/partidos/:id', (q, r) => r.json({ partido: detallePartido(db, q.params.id) }));
   api.get('/partidos/:id/bloques/:bloque', (q, r) => r.json({ ocupados: ocupadosDeBloque(db, q.params.id, q.params.bloque) }));
   api.get('/reservas/actual', sesion, (q, r) => { const a = reservaActiva(db, q.sesion, reloj()); r.json({ reserva: a ? presentar(db, a) : null }); });
@@ -22,7 +22,7 @@ export function crearApi({ db, config, reloj = () => new Date() }) {
   api.delete('/reservas/actual', sesion, (q, r) => { liberarReserva(db, { sesion: q.sesion, ahora: reloj() }); r.status(204).end(); });
   api.post('/compra', sesion, (q, r) => r.status(201).json({ orden: comprar(db, { sesion: q.sesion, comprador: q.body?.comprador, resultado: q.body?.resultado, ahora: reloj(), secreto: config.secreto }) }));
   // El correo viaja en el cuerpo, nunca en la dirección
-  api.post('/ordenes/consulta', (q, r) => { const o = buscarOrden(db, q.body?.codigo, q.body?.correo); if (!o) throw new ErrorHttp(404, 'No hay ninguna compra con ese código y ese correo.'); r.json({ orden: o }); });
+  api.post('/ordenes/consulta', (q, r) => r.json({ orden: buscarOrden(db, q.body?.codigo, q.body?.correo) }));
   api.post('/boletos/validar', (q, r) => r.json(validarBoleto(db, q.body?.codigo, { ahora: reloj(), secreto: config.secreto })));
   api.use((_q, _r, s) => s(new ErrorHttp(404, 'Ruta no encontrada.')));
   // eslint-disable-next-line no-unused-vars

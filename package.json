@@ -10,6 +10,7 @@
   "scripts": {
     "dev": "node servidor/index.js --desarrollo",
     "build": "vite build",
+    "build:navegador": "vite build --mode navegador",
     "start": "node servidor/index.js",
     "modelo": "node modelo/generar.mjs",
     "test": "node --test pruebas/"
