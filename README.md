@@ -70,7 +70,6 @@ Necesita un servidor con Node y disco permanente; no funciona como sitio estáti
 
 - Permiso del club para usar su nombre y su identidad. El escudo y los patrocinadores no se reprodujeron.
 - Una pasarela de pago real y los precios de cada partido.
-- Mostrar en la página el crédito de OpenStreetMap, que su licencia exige.
 - Quitar `noindex` de `index.html`.
 
 Generado por House Studio
