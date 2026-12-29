@@ -1,0 +1,18 @@
+/* Colores tomados del propio estadio: portones, cal, butacas y escaleras. */
+:root {
+  --noche: #1d0714; --noche-2: #2a0d1e; --noche-3: #3b1529; --vino: #6d1636; --vino-claro: #93285a;
+  --cal: #f6f3ef; --cal-2: #d9ced4; --butaca: #b3a3ad; --grada: #e5a823; --grada-clara: #f6c14e; --alerta: #ffb4a6;
+  --linea: rgb(246 243 239 / .16);
+  --titulo: "Rokkitt Variable", Rokkitt, Georgia, serif; --texto: "Archivo Variable", Archivo, system-ui, sans-serif;
+  --t-1: .8125rem; --t0: .9375rem; --t1: 1.0625rem; --t2: 1.375rem; --t3: 1.875rem; --t4: 2.5rem; --t-gigante: clamp(3.1rem, 8.4vw, 8.2rem);
+  --e1: 4px; --e2: 8px; --e3: 12px; --e4: 16px; --e5: 24px; --e6: 32px; --e7: 48px;
+  --radio: 3px; --panel: 408px; --cabecera: 72px; --pie: 38px; --salida: cubic-bezier(.2, .8, .2, 1);
+}
+*, *::before, *::after { box-sizing: border-box; }
+html, body, #raiz { height: 100%; }
+body { margin: 0; background: var(--noche); color: var(--cal); font: 400 var(--t0)/1.5 var(--texto); -webkit-font-smoothing: antialiased; overflow: hidden; overscroll-behavior: none; }
+h1, h2, h3, p, ul, ol, dl, dd, fieldset { margin: 0; padding: 0; } ul, ol { list-style: none; } fieldset { border: 0; min-width: 0; }
+h1, h2 { font-family: var(--titulo); font-weight: 750; line-height: 1; text-wrap: balance; word-spacing: -.1em; }
+button, input { font: inherit; color: inherit; } button { background: none; border: 0; padding: 0; cursor: pointer; touch-action: manipulation; } button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--grada-clara); outline-offset: 3px; border-radius: var(--radio); }
+::selection { background: var(--grada); color: var(--noche); }

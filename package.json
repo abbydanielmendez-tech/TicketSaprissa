@@ -1,0 +1,36 @@
+{
+  "name": "saprissa-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Boletería inmersiva del Estadio Ricardo Saprissa Aymá (demostración de House Studio)",
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "dev": "node servidor/index.js --desarrollo",
+    "build": "vite build",
+    "start": "node servidor/index.js",
+    "modelo": "node modelo/generar.mjs",
+    "test": "node --test pruebas/"
+  },
+  "dependencies": {
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/rokkitt": "^6.0.1",
+    "compression": "^1.8.2",
+    "express": "^5.3.0",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "three": "^0.180.0"
+  },
+  "devDependencies": {
+    "@gltf-transform/core": "^4.5.1",
+    "@gltf-transform/extensions": "^4.5.1",
+    "@gltf-transform/functions": "^4.5.1",
+    "@vitejs/plugin-react": "^6.4.0",
+    "meshoptimizer": "^1.3.0",
+    "three-mesh-bvh": "^0.10.1",
+    "vite": "^8.4.6"
+  }
+}
